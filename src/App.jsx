@@ -345,7 +345,7 @@ function App() {
               </p>
               <a
                 className='button button-primary google-review-button'
-                href='https://share.google/ONXLwIHcqHyBUvgQV'
+                href='https://maps.app.goo.gl/CURApT7ryWgAAHvq9'
                 target='_blank'
                 rel='noopener noreferrer'
               >
@@ -364,7 +364,7 @@ function App() {
               </div>
               <p>na podstawie 1 opinii</p>
               <a
-                href='https://share.google/ONXLwIHcqHyBUvgQV'
+                href='https://maps.app.goo.gl/CURApT7ryWgAAHvq9'
                 target='_blank'
                 rel='noopener noreferrer'
               >
