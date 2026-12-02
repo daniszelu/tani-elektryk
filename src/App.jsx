@@ -24,6 +24,29 @@ import {
 } from 'lucide-react'
 import './App.css'
 
+const googleReviews = [
+  {
+    author: 'Kaja Mrozowska',
+    text: 'Świetny fachowiec! Dokładnie wykonana praca!'
+  },
+  {
+    author: 'Paula Bronowicka',
+    text: 'Wspaniały fachowiec, polecam!'
+  },
+  {
+    author: 'Andrzej M',
+    text: 'Szybki termin usługi!'
+  },
+  {
+    author: 'Mariusz Wróbel',
+    text: 'Wszystko sprawnie i dokładnie. Podłączona indukcja.'
+  },
+  {
+    author: 'Joanna',
+    text: 'Atrakcyjna cena'
+  }
+]
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formSent, setFormSent] = useState(false)
@@ -143,7 +166,7 @@ function App() {
             </div>
             <div className='hero-sticker'>
               <Sparkles size={16} />
-              <strong>4.9</strong>
+              <strong>5,0</strong>
               <span>/ 5</span>
               <small>opinie klientów</small>
             </div>
@@ -362,7 +385,7 @@ function App() {
                   ))}
                 </span>
               </div>
-              <p>na podstawie 1 opinii</p>
+              <p>na podstawie 5 opinii</p>
               <a
                 href='https://maps.app.goo.gl/CURApT7ryWgAAHvq9'
                 target='_blank'
@@ -371,6 +394,19 @@ function App() {
                 Zobacz profil firmy <ArrowRight size={16} />
               </a>
             </div>
+          </div>
+          <div className='container google-review-list'>
+            {googleReviews.map((review) => (
+              <article className='google-review-item' key={review.author}>
+                <div className='google-review-stars' aria-label='5 na 5 gwiazdek'>
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star key={index} size={15} fill='currentColor' />
+                  ))}
+                </div>
+                <blockquote>„{review.text}”</blockquote>
+                <cite>{review.author}</cite>
+              </article>
+            ))}
           </div>
         </section>
         <section className='contact-section' id='kontakt'>
