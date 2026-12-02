@@ -17,8 +17,10 @@ import {
   Plug,
   ShieldCheck,
   Sparkles,
+  Star,
   Wrench,
-  X
+  X,
+  Zap
 } from 'lucide-react'
 import './App.css'
 
@@ -95,6 +97,9 @@ function App() {
           <a href='#uslugi' onClick={closeMenu}>
             Usługi
           </a>
+          <a href='#opinie' onClick={closeMenu}>
+            Opinie
+          </a>
           <a href='#kontakt' onClick={closeMenu}>
             Kontakt
           </a>
@@ -116,6 +121,9 @@ function App() {
               <strong className='sep-inline'>uprawnieniami SEP</strong> dla mieszkań, domów i firm
               we Wrocławiu i okolicach.
             </p>
+            <a className='button button-primary phone-cta' href='tel:+48886221993'>
+              <Phone size={19} /> 886 221 993 <Zap size={19} strokeWidth={2.5} />
+            </a>
           </div>
           <div className='hero-visual reveal reveal-delay'>
             <div className='image-frame'>
@@ -163,7 +171,7 @@ function App() {
               <span>
                 <MapPin size={14} /> Wrocław i okolice
               </span>
-              <i />
+              <i className='marquee-loop-separator' />
             </div>
             <div className='marquee-group marquee-group-copy' aria-hidden='true'>
               <span>
@@ -185,7 +193,7 @@ function App() {
               <span>
                 <MapPin size={14} /> Wrocław i okolice
               </span>
-              <i />
+              <i className='marquee-loop-separator' />
             </div>
           </div>
         </div>
@@ -319,6 +327,49 @@ function App() {
               <span>03</span>
               <h3>Robimy swoje</h3>
               <p>Przyjeżdżamy na czas, działamy sprawnie i zostawiamy po sobie porządek.</p>
+            </div>
+          </div>
+        </section>
+        <section className='google-reviews' id='opinie'>
+          <div className='container google-reviews-layout'>
+            <div className='google-review-copy'>
+              <p className='kicker'>Opinie klientów</p>
+              <h2>
+                Twoja opinia
+                <br />
+                <span>ma znaczenie.</span>
+              </h2>
+              <p>
+                Korzystałeś z naszych usług? Podziel się swoim doświadczeniem w Google — pomożesz
+                innym znaleźć sprawdzonego elektryka.
+              </p>
+              <a
+                className='button button-primary google-review-button'
+                href='https://share.google/ONXLwIHcqHyBUvgQV'
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                Oceń nas w Google <ArrowRight size={18} />
+              </a>
+            </div>
+            <div className='google-rating-card'>
+              <span className='google-rating-label'>Ocena w Google</span>
+              <div className='google-rating-score'>
+                <strong>5,0</strong>
+                <span className='google-rating-stars' role='img' aria-label='5 na 5 gwiazdek'>
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star key={index} size={19} fill='currentColor' />
+                  ))}
+                </span>
+              </div>
+              <p>na podstawie 1 opinii</p>
+              <a
+                href='https://share.google/ONXLwIHcqHyBUvgQV'
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                Zobacz profil firmy <ArrowRight size={16} />
+              </a>
             </div>
           </div>
         </section>
